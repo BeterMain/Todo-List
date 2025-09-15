@@ -4,6 +4,12 @@ const taskList = document.getElementById("taskList");
 
 addTaskBtn.addEventListener("click", addTask);
 
+document.addEventListener("keypress", (event) => {
+  if (event.code == "Enter") {
+    addTask();
+  }
+});
+
 function addTask() {
   const taskText = taskInput.value.trim();
 
@@ -25,6 +31,18 @@ function addTask() {
     li.remove();
   });
 
+  const timestamp = document.createElement("span");
+  const now = new Date();
+  timestamp.textContent = now.toLocaleTimeString([], {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+  timestamp.classList.add("timestamp");
+
+  li.appendChild(timestamp);
   li.appendChild(deleteBtn);
 
   taskList.appendChild(li);
